@@ -1,0 +1,71 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Candle Launch Timer</title>
+<style>
+  body {
+    background-color: #0b0b0b;
+    color: #f5f5f5;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    overflow: hidden;
+  }
+  #countdown {
+    width: calc(100vw - 200px);
+    text-align: center;
+    font-size: 12vw;
+    font-weight: bold;
+    color: #00FFFF;
+    text-shadow: 0 0 25px #00FFFF;
+  }
+  h2 {
+    font-size: 6vw;
+    margin-top: 30px;
+    color: #FFD700;
+    text-shadow: 0 0 15px #FFD700;
+  }
+  @media (max-aspect-ratio: 16/9) {
+    #countdown {
+      font-size: 10vw;
+    }
+    h2 {
+      font-size: 5vw;
+    }
+  }
+</style>
+</head>
+<body>
+  <div id="countdown"></div>
+  <h2>Candle Launch</h2>
+
+  <script>
+    const targetDate = new Date("October 19, 2025 00:00:00").getTime();
+    const countdownElement = document.getElementById("countdown");
+
+    const timer = setInterval(() => {
+      const now = new Date().getTime();
+      const distance = targetDate - now;
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      countdownElement.innerHTML = `${days}d ${hours}h ${minutes}m ${seconds}s`;
+
+      if (distance < 0) {
+        clearInterval(timer);
+        countdownElement.innerHTML = "TIME'S UP 🔥";
+      }
+    }, 1000);
+  </script>
+</body>
+</html>
